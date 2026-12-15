@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-812-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8129Facade",
+  "ontologySha256": "ee4c56e4e942f941312d0d40359219359ae497e5e25a9db96764a24042f44d23",
+  "ontologyMetadataSha256": "582a8ca4bb55cb6002114db6c60736fd37e0204a6e5a7d9115eea53bc069430b",
+  "sdkTreeSha256": "db62bf47a0e92a2f159f2a4d0bb14a9fe6794af3688b8d7945b94c7a261a2c90",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5c6784b9d6ce48e978a71afc38e5744679d58b8700b6620442ddde988cb045e4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1fabf7b8ea76ec9ba36684be569f227c3ac4c106db736d18eb19c589fe26f0e5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f701d8449ac960b332bbcf95a45f80290f16f453ec979f28eb5ddc92b9b016e3"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "a0a9ddb50df07ad6485ef0de2ded0acfd657b0dfaa44a524fc373af97214edf7"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateRobotUnit.ts",
+      "sha256": "d055f06e3070c9412ae12879408840a7827f1e8657f317fc6ca78553ec5c11dd"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCleaningOperation.ts",
+      "sha256": "33e5f3b37ccef90edea5dfd15448359b736592aaed1163ebffffbac777843c71"
+    },
+    {
+      "path": "sdk/ontology/actions/flagTelemetryAnomaly.ts",
+      "sha256": "587964769dd54cd43e193f3c3737917c39a1824beb974fa223cc21a408b9d7a5"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDeploymentZone.ts",
+      "sha256": "830a63612c9faae4542b7e72799b2e1609ce2472441f40dce4de11dffdd41002"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b0cc4033967d3f122a827b6f8af50958706b46bd939e9505a5dbd8e7094f8e14"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f8059cd54aac494b71590c034dfe1da9b853ee8ee2ae14f531480748a447e7d0"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningOperation.ts",
+      "sha256": "e0a79e9ff113a7b91862df90f73977396d8b9fb3f509926558537d3eb5f769ef"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentZone.ts",
+      "sha256": "7d870fc6eb8d70efa50e2c08982263649692b06e2cc2b5eb6b8ece81b259f942"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "f5b6e709d4ce3342f9395c72b8269d8d737bfa6ff5752ec07c4541305bcd14f3"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicalTelemetryRecord.ts",
+      "sha256": "14f7fff517ecfccfb5b0414a84f8f958407eccdf89795a49faa2a23d0dec0526"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicRightOfWayPermit.ts",
+      "sha256": "cb0b38d0786a26e6e0bb5b89395f9e5f831879bd55b81e5e1c08d1378521266a"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotUnit.ts",
+      "sha256": "5b96d475b71c9ce192b440febf449f331ae7415f13fcf0da2ddc56b1d5c78af6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

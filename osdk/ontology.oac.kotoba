@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8129-facade
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.facadestreetcleaningrobotics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8129-facade")
+  (:iri-base "https://itonami.cloud/ns/facade-street-cleaning-robotics#")
+
+  (class :facade-street-cleaning-robotics/DeploymentZone
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/zoneId)
+    (:required [:facade-street-cleaning-robotics/zoneId :facade-street-cleaning-robotics/zoneName :facade-street-cleaning-robotics/permitStatus :facade-street-cleaning-robotics/surfaceAreaSquareMeters :facade-street-cleaning-robotics/pedestrianDensity :facade-street-cleaning-robotics/lastInspection :facade-street-cleaning-robotics/isActive])
+    (:invariant "Every CleaningOperation must have exactly one GovernanceDecision of type 'approve' or 'abort' before phase transition to in-progress or comp")
+    (:meaning "governor"))
+
+  (class :facade-street-cleaning-robotics/RobotUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/robotId)
+    (:required [:facade-street-cleaning-robotics/robotId :facade-street-cleaning-robotics/robotModel :facade-street-cleaning-robotics/batteryLevelPercent :facade-street-cleaning-robotics/maintenanceDueDate :facade-street-cleaning-robotics/isOperational :facade-street-cleaning-robotics/telemetryUptimeSeconds :facade-street-cleaning-robotics/operationId])
+    (:invariant "An operation cannot be dispatched unless its target DeploymentZone has a PublicRightOfWayPermit with isCompliant=true and validUntil > now.")
+    (:meaning "process"))
+
+  (class :facade-street-cleaning-robotics/CleaningOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/operationId)
+    (:required [:facade-street-cleaning-robotics/operationId :facade-street-cleaning-robotics/operationPhase :facade-street-cleaning-robotics/scheduledStartTime :facade-street-cleaning-robotics/actualDurationMinutes :facade-street-cleaning-robotics/governorApproval :facade-street-cleaning-robotics/estimatedCostYen :facade-street-cleaning-robotics/zoneId])
+    (:invariant "Phase transitions must follow the ordered sequence: dispatched -> in-progress -> completed; abort may occur from dispatched or in-progress o")
+    (:meaning "state-machine"))
+
+  (class :facade-street-cleaning-robotics/PublicRightOfWayPermit
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/permitId)
+    (:required [:facade-street-cleaning-robotics/permitId :facade-street-cleaning-robotics/issuingAuthority :facade-street-cleaning-robotics/validFrom :facade-street-cleaning-robotics/validUntil :facade-street-cleaning-robotics/insurancePolicyRef :facade-street-cleaning-robotics/isCompliant :facade-street-cleaning-robotics/zoneId])
+    (:invariant "All state mutations must be recorded in the audit ledger before being committed to the operational store.")
+    (:meaning "persistence"))
+
+  (class :facade-street-cleaning-robotics/PhysicalTelemetryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/telemetryId)
+    (:required [:facade-street-cleaning-robotics/telemetryId :facade-street-cleaning-robotics/sensorType :facade-street-cleaning-robotics/measurementValue :facade-street-cleaning-robotics/measurementUnit :facade-street-cleaning-robotics/capturedAt :facade-street-cleaning-robotics/isAnomaly :facade-street-cleaning-robotics/operationId])
+    (:invariant "Telemetry anomaly flags require at least two consecutive out-of-threshold readings from the same sensorType within a single operation.")
+    (:meaning "simulation"))
+
+  (class :facade-street-cleaning-robotics/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:facade-street-cleaning-robotics/DomainGovernedArtifact])
+    (:primary-key :facade-street-cleaning-robotics/decisionId)
+    (:required [:facade-street-cleaning-robotics/decisionId :facade-street-cleaning-robotics/decisionType :facade-street-cleaning-robotics/rationale :facade-street-cleaning-robotics/decidedAt :facade-street-cleaning-robotics/isFinal :facade-street-cleaning-robotics/operationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit-ledger entry recording a governor decision on dispatch approval, abort, or policy override."))
+
+  (relation :facade-street-cleaning-robotics/zonePermits
+    (:from :facade-street-cleaning-robotics/DeploymentZone)
+    (:to :facade-street-cleaning-robotics/PublicRightOfWayPermit)
+    (:foreign-key :facade-street-cleaning-robotics/zoneId))
+
+  (relation :facade-street-cleaning-robotics/operationAssignedRobots
+    (:from :facade-street-cleaning-robotics/CleaningOperation)
+    (:to :facade-street-cleaning-robotics/RobotUnit)
+    (:foreign-key :facade-street-cleaning-robotics/operationId))
+
+  (relation :facade-street-cleaning-robotics/operationTelemetry
+    (:from :facade-street-cleaning-robotics/CleaningOperation)
+    (:to :facade-street-cleaning-robotics/PhysicalTelemetryRecord)
+    (:foreign-key :facade-street-cleaning-robotics/operationId))
+
+  (relation :facade-street-cleaning-robotics/operationGovernance
+    (:from :facade-street-cleaning-robotics/CleaningOperation)
+    (:to :facade-street-cleaning-robotics/GovernanceDecision)
+    (:foreign-key :facade-street-cleaning-robotics/operationId))
+
+  (relation :facade-street-cleaning-robotics/zoneOperations
+    (:from :facade-street-cleaning-robotics/DeploymentZone)
+    (:to :facade-street-cleaning-robotics/CleaningOperation)
+    (:foreign-key :facade-street-cleaning-robotics/zoneId))
+
+  (action :facade-street-cleaning-robotics/dispatch-cleaning-operation
+    (:target :facade-street-cleaning-robotics/CleaningOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and dispatches a new cleaning operation for a deployment zone, assigning available robot units and requiring governor approval."))
+
+  (action :facade-street-cleaning-robotics/approve-governance-decision
+    (:target :facade-street-cleaning-robotics/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor approval decision on a pending cleaning operation dispatch request."))
+
+  (action :facade-street-cleaning-robotics/register-deployment-zone
+    (:target :facade-street-cleaning-robotics/DeploymentZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new public-right-of-way zone into the deployment registry with initial permit linkage."))
+
+  (action :facade-street-cleaning-robotics/flag-telemetry-anomaly
+    (:target :facade-street-cleaning-robotics/PhysicalTelemetryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a telemetry record as anomalous based on physics-based threshold detection from the physics.edn solver."))
+
+  (action :facade-street-cleaning-robotics/deactivate-robot-unit
+    (:target :facade-street-cleaning-robotics/RobotUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a robot unit to non-operational status, removing it from the active dispatch pool."))
+
+)
