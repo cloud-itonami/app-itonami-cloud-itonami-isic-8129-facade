@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deactivateRobotUnit {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batteryLevelPercent: {
-      displayName: 'BatteryLevelPercent';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,41 +59,35 @@ export namespace deactivateRobotUnit {
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    maintenanceDueDate: {
-      displayName: 'MaintenanceDueDate';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    operationId: {
-      displayName: 'OperationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    robotId: {
-      displayName: 'RobotId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    robotModel: {
-      displayName: 'RobotModel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    telemetryUptimeSeconds: {
-      displayName: 'TelemetryUptimeSeconds';
-      multiplicity: false;
-      nullable: true;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,16 @@ export namespace deactivateRobotUnit {
   };
 
   /**
-   * Sets a robot unit to non-operational status, removing it from the active dispatch pool.
+   * Deterministically register a ISIC-8129 concept node from the official codebook.
    */
   export interface Params {
-    readonly batteryLevelPercent: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace deactivateRobotUnit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly maintenanceDueDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotModel: ActionParam.PrimitiveType<'string'>;
-
-    readonly telemetryUptimeSeconds?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace deactivateRobotUnit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a robot unit to non-operational status, removing it from the active dispatch pool.
+     * Deterministically register a ISIC-8129 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deactivateRobotUnit.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deactivateRobotUnit.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets a robot unit to non-operational status, removing it from the active dispatch pool.
+ * Deterministically register a ISIC-8129 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} batteryLevelPercent
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} maintenanceDueDate
- * @param {ActionParam.PrimitiveType<"string">} [operationId]
- * @param {ActionParam.PrimitiveType<"string">} robotId
- * @param {ActionParam.PrimitiveType<"string">} robotModel
- * @param {ActionParam.PrimitiveType<"integer">} [telemetryUptimeSeconds]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deactivateRobotUnit extends ActionDefinition<deactivateRobotUnit.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deactivateRobotUnit';
-    description: 'Sets a robot unit to non-operational status, removing it from the active dispatch pool.';
-    displayName: 'Deactivate Robot Unit';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-8129 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      RobotUnit: {
+      Isic8129ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: deactivateRobotUnit.ParamsDefinition;
-    rid: 'ri.action.deactivate-robot-unit';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'deactivate-robot-unit';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: deactivateRobotUnit.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'deactivateRobotUnit';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'deactivate-robot-unit';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deactivateRobotUnit: deactivateRobotUnit = {
-  apiName: 'deactivateRobotUnit',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'deactivate-robot-unit',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8129-facade" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-812-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.facadestreetcleaningrobotics" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8129facade" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8129Facade" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Autonomous Facade & Street-Cleaning Robot Operations" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISIC Rev.5 8129 facade and street-cleaning robot dispatch, covering deployment zones, robot units, cleaning operations, permits, and physical telemetry." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/facade-street-cleaning-robotics-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8129 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8129: cloud-itonami-isic-8129-facade" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8129FacadeToRepositoryAnchor",
+    "fromObject": "Isic8129SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8129FacadeToCanonicalParent",
+    "fromObject": "Isic8129SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8129-facade-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "DeploymentZone": "zoneId",
-  "RobotUnit": "robotId",
-  "CleaningOperation": "operationId",
-  "PublicRightOfWayPermit": "permitId",
-  "PhysicalTelemetryRecord": "telemetryId",
-  "GovernanceDecision": "decisionId"
+  "Isic8129SchemeEntry": "schemeEntryId",
+  "Isic8129ConceptNode": "conceptNodeId",
+  "Isic8129CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8129Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "dispatch-cleaning-operation": {
-    "objectType": "CleaningOperation",
-    "primaryKey": "operationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8129SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
+  "register-concept-node": {
+    "objectType": "Isic8129ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-deployment-zone": {
-    "objectType": "DeploymentZone",
-    "primaryKey": "zoneId"
-  },
-  "flag-telemetry-anomaly": {
-    "objectType": "PhysicalTelemetryRecord",
-    "primaryKey": "telemetryId"
-  },
-  "deactivate-robot-unit": {
-    "objectType": "RobotUnit",
-    "primaryKey": "robotId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8129CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
