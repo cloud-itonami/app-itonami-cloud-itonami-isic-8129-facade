@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeploymentZone } from './DeploymentZone.js';
+import type { Isic8129SchemeEntry } from './Isic8129SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PublicRightOfWayPermit {
+export namespace Isic8129Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'insurancePolicyRef'
-    | 'isCompliant'
-    | 'issuingAuthority'
-    | 'permitId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validFrom'
-    | 'validUntil'
-    | 'zoneId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly zone: $SingleLinkAccessor<DeploymentZone>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8129SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,27 +70,39 @@ export namespace PublicRightOfWayPermit {
     /**
      *   property status: active
      *
-     *   display name: 'InsurancePolicyRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly insurancePolicyRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'ReceiptId'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitId'
+     *   display name: 'RootCid'
      */
-    readonly permitId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,53 +118,41 @@ export namespace PublicRightOfWayPermit {
     /**
      *   property status: active
      *
-     *   display name: 'ValidFrom'
+     *   display name: 'VerifiedAt'
      */
-    readonly validFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidUntil'
-     */
-    readonly validUntil: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZoneId'
-     */
-    readonly zoneId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PublicRightOfWayPermit, PublicRightOfWayPermit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8129Receipt, Isic8129Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicRightOfWayPermit.Props = keyof PublicRightOfWayPermit.Props,
-  > = $Osdk.Instance<PublicRightOfWayPermit, OPTIONS, K>;
+    K extends keyof Isic8129Receipt.Props = keyof Isic8129Receipt.Props,
+  > = $Osdk.Instance<Isic8129Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicRightOfWayPermit.Props = keyof PublicRightOfWayPermit.Props,
+    K extends keyof Isic8129Receipt.Props = keyof Isic8129Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PublicRightOfWayPermit extends $ObjectTypeDefinition {
+export interface Isic8129Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PublicRightOfWayPermit';
-  primaryKeyApiName: 'permitId';
+  apiName: 'Isic8129Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PublicRightOfWayPermit.ObjectSet;
-    props: PublicRightOfWayPermit.Props;
-    linksType: PublicRightOfWayPermit.Links;
-    strictProps: PublicRightOfWayPermit.StrictProps;
-    requiredProps: 'permitId';
-    apiName: 'PublicRightOfWayPermit';
-    description: 'A regulatory permit authorizing robot operations within a specific deployment zone.';
-    displayName: 'Public Right-of-Way Permit';
+    objectSet: Isic8129Receipt.ObjectSet;
+    props: Isic8129Receipt.Props;
+    linksType: Isic8129Receipt.Links;
+    strictProps: Isic8129Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8129Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8129.';
+    displayName: 'ISIC-8129 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PublicRightOfWayPermit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      zone: $ObjectMetadata.Link<DeploymentZone, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8129SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'permitId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,27 +205,39 @@ export interface PublicRightOfWayPermit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InsurancePolicyRef'
+       *   display name: 'OntologyVerificationState'
        */
-      insurancePolicyRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'ReceiptId'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitId'
+       *   display name: 'RootCid'
        */
-      permitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,37 +253,25 @@ export interface PublicRightOfWayPermit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidFrom'
+       *   display name: 'VerifiedAt'
        */
-      validFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidUntil'
-       */
-      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZoneId'
-       */
-      zoneId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PublicRightOfWayPermit';
+    rid: 'ri.Isic8129Receipt';
     status: 'ACTIVE';
-    titleProperty: 'permitId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PublicRightOfWayPermit = {
+export const Isic8129Receipt = {
   type: 'object',
-  apiName: 'PublicRightOfWayPermit',
+  apiName: 'Isic8129Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'permitId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PublicRightOfWayPermit',
+    rid: 'ri.Isic8129Receipt',
   },
-} satisfies PublicRightOfWayPermit & { internalDoNotUseMetadata: { rid: string } } as PublicRightOfWayPermit;
+} satisfies Isic8129Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8129Receipt;

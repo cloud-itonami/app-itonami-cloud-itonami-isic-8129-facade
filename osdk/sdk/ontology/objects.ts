@@ -1,6 +1,6 @@
-export { CleaningOperation } from './objects/CleaningOperation.js';
-export { DeploymentZone } from './objects/DeploymentZone.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { PhysicalTelemetryRecord } from './objects/PhysicalTelemetryRecord.js';
-export { PublicRightOfWayPermit } from './objects/PublicRightOfWayPermit.js';
-export { RobotUnit } from './objects/RobotUnit.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8129ConceptNode } from './objects/Isic8129ConceptNode.js';
+export { Isic8129CrosswalkEdge } from './objects/Isic8129CrosswalkEdge.js';
+export { Isic8129Receipt } from './objects/Isic8129Receipt.js';
+export { Isic8129SchemeEntry } from './objects/Isic8129SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
